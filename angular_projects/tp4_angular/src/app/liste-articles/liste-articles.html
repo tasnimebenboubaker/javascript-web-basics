@@ -1,0 +1,13 @@
+<div *ngFor="let product of products" class="product-item">
+      <h3>{{ product.name }}</h3>
+      <p>Stock: 
+        <span [ngStyle]="{
+          'color': getStockColor(product.stock),
+          'font-weight': 'bold'
+        }">
+          {{ product.stock }}
+        </span>
+      </p>
+      <button (click)="updateStock(product, -10)">-10</button>
+      <button (click)="updateStock(product, 10)">+10</button>
+    </div>

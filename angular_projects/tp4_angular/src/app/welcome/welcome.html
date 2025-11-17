@@ -1,0 +1,16 @@
+<div class="welcome-container">
+      <input 
+        type="text" 
+        [(ngModel)]="username" 
+        placeholder="Entrez votre prénom"
+        class="input-field">
+      <button (click)="toggleLogin()" class="login-btn">
+        {{ isLoggedIn ? 'Déconnexion' : 'Connexion' }}
+      </button>
+      <div *ngIf="isLoggedIn" class="welcome-message">
+        Bienvenue, utilisateur!
+      </div>
+      <div *ngIf="showError" class="err-message">
+        prenom incorrect!
+      </div>
+    </div>

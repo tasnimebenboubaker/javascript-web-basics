@@ -1,0 +1,18 @@
+<div *ngIf="taches2.length > 0; else pasDeTaches">
+  <div *ngFor="let tache of taches2" class="task-item">
+    <span 
+      [ngClass]="{'completed': tache.statut}"
+      [ngStyle]="{'color': getPriorityColor(tache.priorite)}">
+      {{ tache.description }}
+    </span>
+    <button (click)="toggleStatut(tache)">
+      {{ tache.statut ? 'Incomplète' : 'Complétée' }}
+    </button>
+  </div>
+</div>
+
+<ng-template #pasDeTaches>
+  <div class="no-tasks">
+    Vous n'avez pas de tâches en cours
+  </div>
+</ng-template>

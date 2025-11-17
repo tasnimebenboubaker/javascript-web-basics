@@ -1,0 +1,19 @@
+<div class="layout">
+  
+  <!-- Colonne gauche : tous les autres composants -->
+  <div class="left-column">
+    <app-welcome></app-welcome>
+    <app-user></app-user>
+  </div>
+
+  <!-- Colonne droite : panier -->
+  <div class="right-column">
+    <app-product 
+  [nomProduit]="'Fleur de lys'" 
+  (ajoutPanier)="ajouterProduit($event)">
+</app-product>
+
+    <app-basket [produitsPanier]="produitsDansPanier"></app-basket>
+  </div>
+
+</div>

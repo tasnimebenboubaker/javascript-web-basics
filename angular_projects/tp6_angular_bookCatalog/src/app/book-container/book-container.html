@@ -1,0 +1,71 @@
+<div class="container mt-4">
+  <!-- En-tête avec recherche et filtres -->
+  <div class="header-section">
+    <h1 class="main-title">📚 Gestion de Bibliothèque</h1>
+    
+    <div class="filters-section">
+      <div class="search-box">
+        <i class="search-icon">🔍</i>
+        <input type="text" class="search-input" placeholder="Rechercher par titre ou auteur..." 
+               [(ngModel)]="searchTerm" (input)="onSearchChange()">
+      </div>
+      
+      <div class="filter-group">
+        <select class="filter-select" [(ngModel)]="sortBy" (change)="onFilterChange()">
+          <option value="title">Trier par titre</option>
+          <option value="author">Trier par auteur</option>
+          <option value="category">Trier par catégorie</option>
+          <option value="available">Trier par disponibilité</option>
+          <option value="date">Trier par date</option>
+        </select>
+        
+        <select class="filter-select" [(ngModel)]="categoryFilter" (change)="onFilterChange()">
+          <option value="">Toutes les catégories</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+        
+        <select class="filter-select" [(ngModel)]="availabilityFilter" (change)="onFilterChange()">
+          <option value="">Tous les statuts</option>
+          <option value="available">Disponibles seulement</option>
+          <option value="unavailable">Non disponibles</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-number">{{ totalBooks }}</div>
+        <div class="stat-label">Livres total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ availableBooks }}</div>
+        <div class="stat-label">Disponibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ categories.length }}</div>
+        <div class="stat-label">Catégories</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="main-content">
+    <!-- Colonne gauche - Formulaire -->
+    <div class="left-column">
+      <app-book-form 
+        [categories]="categories"
+        [book]="selectedBook"
+        (bookSubmit)="selectedBook ? updateBook($event) : addBook($event)">
+      </app-book-form>
+    </div>
+
+    <!-- Colonne droite - Liste -->
+    <div class="right-column">
+      <app-book-list 
+        [books]="filteredBooks"
+        (delete)="deleteBook($event)"
+        (edit)="editBook($event)">
+      </app-book-list>
+    </div>
+  </div>
+</div>

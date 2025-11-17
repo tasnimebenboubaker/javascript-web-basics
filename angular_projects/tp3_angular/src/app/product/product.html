@@ -1,0 +1,25 @@
+<!-- Property binding -->
+<h2>Produit</h2>
+<img [src]="imageUrl" alt="Fleur de lys rose" width="200" />
+
+<div></div>
+<!-- Event binding --> 
+<button (click)="onClick()" class="flex flex-left ">Ajouter produit</button>
+
+<!-- Class binding -->
+<div [ngClass]="{'disponible': enStock, 'rupture': !enStock}"
+[ngStyle]="{'opacity': enStock ? '1' : '0.5'}">
+  Produit {{ enStock ? 'en stock' : 'en rupture' }}
+</div>
+
+
+<!--  Bouton pour basculer la valeur -->
+<button (click)="toggleStock()" >
+  Basculer le stock
+</button>
+
+<div>
+  <h3>{{ nomProduit }}</h3>
+  <h4>{{prix | currency:'EUR'}}</h4>
+  <button (click)="onAdd()" [disabled]="!enStock">>Ajouter au panier</button>
+</div>
